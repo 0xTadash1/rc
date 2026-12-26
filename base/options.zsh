@@ -3,7 +3,7 @@
 
 # 16.2.1 Changing Directories
 
-#setopt AUTO_CD  # Enable via main.sh
+#setopt AUTO_CD  # Enable via options.sh
 setopt AUTO_PUSHD
 setopt CDABLE_VARS  # If `cd` arg is not a directory, perform Tilde Expansion like `~varname`
 setopt PUSHD_IGNORE_DUPS
@@ -26,7 +26,7 @@ setopt MENU_COMPLETE
 # 16.2.3 Expansion and Globbing
 # (Several options can be individually controlled by the Glob Qualifier)
 
-#setopt GLOB_DOTS  # Glob also matches hidden files. Enabled as dotglob in main.sh
+#setopt GLOB_DOTS  # Glob also matches hidden files. Enabled as dotglob in options.sh
 setopt GLOB_STAR_SHORT  # Add Syntax: **/* -> **, ***/* -> ***; **/*.c == **.c
 # NOTE `MAGIC_EQUAL_SUBST`
 #   Enable path completion for named args. I.e. `baz` part of `foo --bar=~/baz`.
@@ -67,7 +67,7 @@ setopt SHARE_HISTORY
 #   some commands may be incorrectly reported for spelling errors on first use.
 #setopt CORRECT
 #setopt CORRECT_ALL  # Try to correct the spelling of all arguments in a line
-#setopt INTERACTIVE_COMMENTS  # Enable via main.sh
+#setopt INTERACTIVE_COMMENTS  # Enable via options.sh
 setopt RM_STAR_SILENT  # Don't query the user before `rm *` or `rm path/*`
 
 
