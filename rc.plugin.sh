@@ -1,5 +1,5 @@
 THIS_DIRECTORY="$(dirname "${BASH_SOURCE:-$0}")"
-THIS_FILENAME='main.sh'
+THIS_FILENAME='rc.plugin.sh'
 
 while read -r script; do
 	[[ "$script" == *"$THIS_FILENAME" || "$script" == *".plugin.zsh" ]] && continue

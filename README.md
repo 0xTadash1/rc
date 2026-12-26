@@ -2,4 +2,4 @@
 
 > My Default Run Commnads at Bash / Zsh Startup
 
-`source ./main.sh` in `.*rc`
+`source ./rc.plugin.sh` in `.*rc`
