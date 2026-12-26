@@ -1,13 +1,7 @@
-THIS_DIRECTORY="$(dirname "${BASH_SOURCE:-$0}")"
-THIS_FILENAME='rc.plugin.sh'
+THIS_FILE="${BASH_SOURCE:-$0}"
 
-while read -r script; do
-	[[ "$script" == *"$THIS_FILENAME" || "$script" == *".plugin.zsh" ]] && continue
+for script in "${THIS_FILE%/*}"/*/*.sh; do
 	. "$script"
-done < <(find "$THIS_DIRECTORY" -type f -regex "$(
-	pat='.*\.sh'
-	[[ -n "$ZSH_VERSION" ]] && pat="${pat}\|.*\.zsh"
-	echo "${pat}\$"
-)" | sort)
+done
 
-unset THIS_DIRECTORY THIS_FILENAME script
+unset THIS_FILE script
