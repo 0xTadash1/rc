@@ -17,10 +17,12 @@ if [[ -z "$SSH_AGENT_PID" ]]; then
 		# Explicitly disabled by 'enable-ssh-support = 0'
 		;;
 	'')
-		echo 'Warning: ssh-agent is not running. To use gpg-agent as your SSH agent:'
-		echo '	echo "enable-ssh-support = 1" >> "${GNUPGHOME:-~/.gnupg}"/gpg-agent.conf && gpgconf --kill gpg-agent'
-		echo
-		echo '(This warning only shows if `enable-ssh-support` is not explicitly set, neither `0` nor `1`.)'
+		if [[ -z "$SSH_AUTH_SOCK" ]]; then
+			echo 'Warning: ssh-agent is not running. To use gpg-agent as your SSH agent:'
+			echo '	echo "enable-ssh-support = 1" >> "${GNUPGHOME:-~/.gnupg}"/gpg-agent.conf && gpgconf --kill gpg-agent'
+			echo
+			echo '(This warning only shows if `enable-ssh-support` is not explicitly set, neither `0` nor `1`.)'
+		fi
 		;;
 	esac
 fi
