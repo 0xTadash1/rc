@@ -32,12 +32,14 @@ alias grep='grep --color'
 alias mkdir='mkdir -pv'
 
 alias mv='mv -iv'
-alias cp='cp -riv'
 # Use CoW if possible
-case "$(uname -s)" in
-	'Linux') alias 'cp --reflink=auto' ;;
-	'Darwin') alias 'cp -c' ;;
-esac
+if command cp --reflink=auto --version >/dev/null 2>&1; then
+	alias cp='cp --reflink=auto -Riv'
+elif [ "$(uname -s)" = 'Darwin' ]; then
+	alias cp='cp -c -Riv'
+else
+	alias cp='cp -Riv'
+fi
 alias rm='rm -rIv'  # `-I` == `--interactive=once`
 
 alias wget='wget --hsts-file="${XDG_DATA_HOME:-$HOME/.local/share}/wget/.wget-hsts"'
