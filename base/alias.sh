@@ -5,11 +5,19 @@ alias ....='cd ../../../'
 alias .....='cd ../../../../'
 alias ......='cd ../../../../../'
 
-alias ls='ls -hF --time-style=long-iso --hyperlink=auto --color=auto'
+if command ls --time-style=long-iso --hyperlink=auto --group-directories-first -d / >/dev/null 2>&1; then
+	alias ls='ls -hF --color=auto --time-style=long-iso --hyperlink=auto'
+	alias l='ls --group-directories-first'
+elif command ls -D '%F %R' -d / >/dev/null 2>&1; then
+	alias ls='ls -hF --color=auto -D "%F %R"'
+	alias l='ls'
+else
+	alias ls='ls -hF --color=auto'
+	alias l='ls'
+fi
 
-alias l='ls --group-directories-first'
 alias la='l -A'
-alias ll='ls -o --group-directories-first'  # -o  `-l` without group
+alias ll='l -o'  # -o  `-l` without group
 alias lla='ll -A'
 
 alias lt='ls -ot'
@@ -18,8 +26,8 @@ alias lta='lt -A'
 alias lS='ls -oS'  # -S  sort by size
 alias lSa='lS -A'
 
-# `--open-tty` is useful for interactive apps
-alias xargs='xargs --verbose --open-tty --max-procs=0'
+# `-o` (`--open-tty`) is useful for interactive apps
+alias xargs='xargs -t -o -P 0'
 alias grep='grep --color'
 alias mkdir='mkdir -pv'
 
